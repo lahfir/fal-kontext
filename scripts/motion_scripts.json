@@ -1,0 +1,199 @@
+{
+  "scripts": [
+    {
+      "name": "Portrait — Blink & Smile",
+      "slug": "portrait_blink_smile",
+      "category": "portrait",
+      "fps": 12,
+      "steps": [
+        {
+          "name": "Close eyelids",
+          "prompt": "Close the person’s eyelids naturally. Keep the exact identity, pose, camera angle, framing, background, lighting, colors, hairstyle, and outfit unchanged. Change only the eyelids.",
+          "negative_prompt": "Do not change head position, skin texture, hair, earrings, makeup, lighting, camera, background, or add/remove objects.",
+          "region_hint": "eyes",
+          "strength": 0.35
+        },
+        {
+          "name": "Half-open",
+          "prompt": "Open the eyelids halfway. Preserve identity, pose, camera, framing, background, lighting, colors, hairstyle, and outfit exactly.",
+          "negative_prompt": "Do not move the head or alter expression beyond eyelids. No color/lighting shifts.",
+          "region_hint": "eyes",
+          "strength": 0.30
+        },
+        {
+          "name": "Open + subtle smile",
+          "prompt": "Eyes fully open; add a subtle, natural smile only at the lips. Keep everything else identical, including head pose and camera.",
+          "negative_prompt": "No teeth showing if not present; do not alter nose/cheeks; no lighting or background changes.",
+          "region_hint": "mouth",
+          "strength": 0.28
+        },
+        {
+          "name": "Back to neutral",
+          "prompt": "Relax the lips to a neutral expression while keeping identity, pose, lighting, and background fixed.",
+          "negative_prompt": "No changes except relaxing lips.",
+          "region_hint": "mouth",
+          "strength": 0.25
+        }
+      ]
+    },
+    {
+      "name": "Portrait — Micro Tilt",
+      "slug": "portrait_micro_tilt",
+      "category": "portrait",
+      "fps": 12,
+      "steps": [
+        {
+          "name": "Tilt right 2°",
+          "prompt": "Apply a micro head tilt ~2 degrees to the right without shifting camera or cropping. Preserve identity, lighting, background, and framing.",
+          "negative_prompt": "Do not change facial expression, hair, or background.",
+          "region_hint": "head",
+          "strength": 0.30
+        },
+        {
+          "name": "Neutral",
+          "prompt": "Return the head to perfectly neutral pose. Keep everything else identical.",
+          "negative_prompt": "No other changes.",
+          "region_hint": "head",
+          "strength": 0.28
+        },
+        {
+          "name": "Tilt left 2°",
+          "prompt": "Apply a micro head tilt ~2 degrees to the left. Preserve identity, lighting, and background.",
+          "negative_prompt": "No changes to expression or hair.",
+          "region_hint": "head",
+          "strength": 0.30
+        },
+        {
+          "name": "Neutral",
+          "prompt": "Return to neutral head pose; all other attributes fixed.",
+          "negative_prompt": "No other changes.",
+          "region_hint": "head",
+          "strength": 0.28
+        }
+      ]
+    },
+    {
+      "name": "Street — Neon Flicker",
+      "slug": "street_neon_flicker",
+      "category": "street",
+      "fps": 12,
+      "steps": [
+        {
+          "name": "Dim sign",
+          "prompt": "Slightly dim only the neon sign letters; keep perspective, font look, glow halo and scene composition. Background and weather unchanged.",
+          "negative_prompt": "Do not change building textures, people, or street reflections.",
+          "region_hint": "sign",
+          "strength": 0.30
+        },
+        {
+          "name": "Bright pulse",
+          "prompt": "Increase the neon sign brightness and glow halo subtly, as if pulsing once. Keep all else identical.",
+          "negative_prompt": "No color shifts beyond neon; no added noise.",
+          "region_hint": "sign",
+          "strength": 0.32
+        },
+        {
+          "name": "Soft afterglow",
+          "prompt": "Slight afterglow around the sign. Everything else unchanged.",
+          "negative_prompt": "No changes outside of sign halo.",
+          "region_hint": "sign",
+          "strength": 0.28
+        }
+      ]
+    },
+    {
+      "name": "Street — Light Rain Start/Stop",
+      "slug": "street_rain",
+      "category": "street",
+      "fps": 12,
+      "steps": [
+        {
+          "name": "Start drizzle",
+          "prompt": "Introduce a very light drizzle: fine diagonal raindrops and soft micro ripples in puddles. Keep identity of objects, signages, colors, and perspective unchanged.",
+          "negative_prompt": "Do not blur the scene; no haze increase.",
+          "region_hint": "global",
+          "strength": 0.35
+        },
+        {
+          "name": "Steady drizzle",
+          "prompt": "Sustain a consistent gentle drizzle; slightly more visible droplet streaks; subtle wet sheen on ground only.",
+          "negative_prompt": "No heavy rain, no fog.",
+          "region_hint": "global",
+          "strength": 0.35
+        },
+        {
+          "name": "Ease off",
+          "prompt": "Reduce visible droplets and ripples; keep ground sheen.",
+          "negative_prompt": "No changes to lighting or signage.",
+          "region_hint": "global",
+          "strength": 0.30
+        },
+        {
+          "name": "Dry",
+          "prompt": "Return to dry conditions; remove droplet streaks and ripples while preserving all scene attributes.",
+          "negative_prompt": "No other changes.",
+          "region_hint": "global",
+          "strength": 0.28
+        }
+      ]
+    },
+    {
+      "name": "Product — Light Sweep",
+      "slug": "product_light_sweep",
+      "category": "product",
+      "fps": 12,
+      "steps": [
+        {
+          "name": "Keylight left",
+          "prompt": "Add a soft, narrow highlight band on the product’s left side as if a light bar passes by. Maintain product shape, label geometry, materials, and background exactly.",
+          "negative_prompt": "Do not move the camera or change color grading.",
+          "region_hint": "product_surface_left",
+          "strength": 0.28
+        },
+        {
+          "name": "Keylight center",
+          "prompt": "Move the highlight band to the product’s center; subtle specular bloom only on the product surface.",
+          "negative_prompt": "No changes to label typography or background.",
+          "region_hint": "product_surface_center",
+          "strength": 0.28
+        },
+        {
+          "name": "Keylight right",
+          "prompt": "Move the highlight band to the product’s right side, then let it fade.",
+          "negative_prompt": "Keep everything else fixed.",
+          "region_hint": "product_surface_right",
+          "strength": 0.28
+        }
+      ]
+    },
+    {
+      "name": "Product — Condensation",
+      "slug": "product_condensation",
+      "category": "product",
+      "fps": 12,
+      "steps": [
+        {
+          "name": "Micro beads",
+          "prompt": "Add tiny water condensation beads on the cold product surface. Keep label edges crisp, no geometry changes.",
+          "negative_prompt": "No color shift; no fog.",
+          "region_hint": "product_surface",
+          "strength": 0.30
+        },
+        {
+          "name": "More beads + micro streaks",
+          "prompt": "Increase bead density and add a few short gravity streaks. Everything else identical.",
+          "negative_prompt": "No background changes.",
+          "region_hint": "product_surface",
+          "strength": 0.32
+        },
+        {
+          "name": "Fade beads",
+          "prompt": "Reduce bead density slightly; soften streaks. Preserve surface texture.",
+          "negative_prompt": "No blurring.",
+          "region_hint": "product_surface",
+          "strength": 0.28
+        }
+      ]
+    }
+  ]
+}
