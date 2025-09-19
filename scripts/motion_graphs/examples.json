@@ -1,0 +1,41 @@
+{
+  "examples": [
+    {
+      "name": "Portrait Blink Loop",
+      "script": "Portrait — Blink & Smile",
+      "duration": 2.4,
+      "fps": 12,
+      "keyframes": [
+        {"t": 0.0, "step_ref": "close_eyelids", "intensity": 0.0},
+        {"t": 0.6, "step_ref": "close_eyelids", "intensity": 1.0},
+        {"t": 1.2, "step_ref": "half_open", "intensity": 0.4},
+        {"t": 1.8, "step_ref": "smile_subtle", "intensity": 0.8},
+        {"t": 2.4, "step_ref": "return_neutral", "intensity": 0.1}
+      ]
+    },
+    {
+      "name": "Neon Pulse",
+      "script": "Street — Neon Flicker",
+      "duration": 1.8,
+      "fps": 15,
+      "keyframes": [
+        {"t": 0.0, "step_ref": "dim_sign", "intensity": 0.2},
+        {"t": 0.6, "step_ref": "bright_pulse", "intensity": 1.0},
+        {"t": 1.2, "step_ref": "soft_afterglow", "intensity": 0.5},
+        {"t": 1.8, "step_ref": "bright_pulse", "intensity": 0.0}
+      ]
+    },
+    {
+      "name": "Product Hero Sweep",
+      "script": "Product — Light Sweep",
+      "duration": 2.0,
+      "fps": 12,
+      "keyframes": [
+        {"t": 0.0, "step_ref": "keylight_left", "intensity": 0.0},
+        {"t": 0.8, "step_ref": "keylight_center", "intensity": 0.7},
+        {"t": 1.6, "step_ref": "keylight_right", "intensity": 1.0},
+        {"t": 2.0, "step_ref": "keylight_left", "intensity": 0.2}
+      ]
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 """Pipeline orchestration for Kontext Loops PRO."""
 from __future__ import annotations
 
-import csv
 import dataclasses
 import io
 import json
@@ -22,6 +21,7 @@ from pro.masks import MaskSettings, composite_with_mask
 from pro.parallax import ParallaxConfig, add_parallax
 
 try:
+    from skimage import exposure
     from skimage.metrics import structural_similarity  # noqa: F401  (confirm dependency available)
 except Exception:  # pragma: no cover - sanity check
     raise RuntimeError("scikit-image is required. Install via pip install scikit-image")
@@ -275,6 +275,8 @@ def generate_frames(
                 seed=step_seed + seed_offset,
                 region_hint=step.region_hint,
             )
+            if result.size != current.size:
+                result = result.resize(current.size, Image.BICUBIC)
             mask_img = masks.get(invocation.mask_key)
             settings = mask_settings.get(invocation.mask_key, invocation.mask_settings)
             composed = composite_with_mask(current, result, mask_img, settings=settings)
@@ -301,13 +303,21 @@ def generate_frames(
                 "accepted_seed_offset": 0,
             }
 
+        if enable_histogram_match:
+            rgb = np.array(chosen.convert("RGB"), dtype=np.float32) / 255.0
+            ref = np.array(original.convert("RGB"), dtype=np.float32) / 255.0
+            matched = exposure.match_histograms(rgb, ref, channel_axis=-1)
+            matched = np.clip(matched * 255.0, 0, 255).astype(np.uint8)
+            chosen = Image.fromarray(matched, mode="RGB").convert("RGBA")
+
         if use_parallax and parallax is not None:
             depth_result = parallax(chosen)
             chosen = add_parallax(chosen, depth_result, parallax_cfg)
 
         intensity = invocation.intensity
         blend_bias = invocation.blend_bias
-        blended = Image.blend(current, chosen, float(np.clip(intensity + (1 - intensity) * (1 - blend_bias), 0.05, 1.0)))
+        blend_factor = float(np.clip(intensity + (1 - intensity) * (1 - blend_bias), 0.05, 1.0))
+        blended = Image.blend(current.convert("RGBA"), chosen.convert("RGBA"), blend_factor)
 
         if use_stabilization and idx > 0:
             blended = stabilize_frame(frames[-1], blended, alpha=stabilization_alpha)

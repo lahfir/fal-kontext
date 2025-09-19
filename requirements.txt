@@ -3,3 +3,10 @@ pillow
 requests
 fal-client
 python-dotenv
+numpy
+opencv-python
+scikit-image
+matplotlib
+open-clip-torch
+# torch is optional but recommended for MiDaS depth; users can pin their preferred build
+torch
